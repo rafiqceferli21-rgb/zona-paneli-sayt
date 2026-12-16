@@ -84,7 +84,7 @@ var CONFIG = {
     }).filter(function (z) { return z.ad.toLowerCase().indexOf(q) > -1; });
     $("zones").innerHTML = list.map(function (z) {
       var c = z.aktiv + z.deaktiv, pa = c ? (100 * z.aktiv / c) : 0;
-      return '<div class="z" tabindex="0" data-id="' + z.id + '"><div class="n">' + esc(z.ad) + '</div><div class="t">cəmi ' + c + '</div>' +
+      return '<div class="z" tabindex="0" data-id="' + z.id + '"><div class="zl"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M29 11H15a4 4 0 0 0-4 4v2a4 4 0 0 0 4 4h10a4 4 0 0 1 4 4v1a4 4 0 0 1-4 4H11" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="n">' + esc(z.ad) + '</div><div class="t">cəmi ' + c + '</div>' +
         '<div class="nums"><div class="a"><b>' + z.aktiv + '</b><span>aktiv</span></div><div class="d"><b>' + z.deaktiv + '</b><span>deaktiv</span></div></div>' +
         '<div class="track"><div class="ta" style="width:' + pa.toFixed(1) + '%"></div><div class="td" style="width:' + (100 - pa).toFixed(1) + '%"></div></div>' +
         '<div class="pct">' + Math.round(pa) + '% aktiv</div><div class="open">Abunəçilərə bax →</div></div>';
