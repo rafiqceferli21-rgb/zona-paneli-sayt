@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="az" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>S-Line Zona Paneli</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+
+<header class="top">
+  <div class="row">
+    <div class="brand">
+      <div class="logo">Z</div>
+      <div><div class="ttl">Zona Paneli</div><div class="sub">Abunəçilər zonalar üzrə</div></div>
+    </div>
+    <div class="date" id="tarix">Məlumat yüklənir…</div>
+  </div>
+  <div class="hero">
+    <div>
+      <h1 id="basliq">Zonalar yüklənir…</h1>
+      <p>Hər zonada neçə abunəçinin aktiv, neçəsinin deaktiv olduğu.</p>
+    </div>
+    <div class="tiles">
+      <div class="tile a" data-k="aktiv" tabindex="0"><div class="k">Aktiv</div><div class="v" id="s-aktiv">–</div><div class="h">Siyahıya bax →</div></div>
+      <div class="tile d" data-k="deaktiv" tabindex="0"><div class="k">Deaktiv</div><div class="v" id="s-deaktiv">–</div><div class="h">Siyahıya bax →</div></div>
+      <div class="tile" data-k="online" tabindex="0"><div class="k">Online</div><div class="v" id="s-online">–</div><div class="h">Siyahıya bax →</div></div>
+      <div class="tile" data-k="d60" tabindex="0"><div class="k">60 gündən çox deaktiv</div><div class="v" id="s-d60">–</div><div class="h">Siyahıya bax →</div></div>
+    </div>
+  </div>
+</header>
+<div class="wave" aria-hidden="true"></div>
+
+<section class="wrap">
+  <div class="err" id="err"></div>
+  <div class="bar">
+    <input id="q" placeholder="Zona axtar…">
+    <button class="chip on" data-s="aktiv">Aktivə görə</button>
+    <button class="chip" data-s="deaktiv">Deaktivə görə</button>
+    <button class="chip" data-s="ad">Ada görə</button>
+    <div class="legend"><span><i style="background:var(--ok)"></i>Aktiv</span><span><i style="background:var(--off)"></i>Deaktiv</span></div>
+  </div>
+  <div class="zones" id="zones"></div>
+</section>
+
+<section class="wrap">
+  <div class="tbl" id="hesabat"><table><thead><tr><th>Zona</th><th class="r">Aktiv</th><th class="r">Deaktiv</th><th class="r">Cəmi</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <p class="note" id="qeyd"></p>
+</section>
+
+<footer id="alt">Zona Paneli</footer>
+
+<!-- Abunəçi siyahısı pəncərəsi -->
+<div class="ov" id="ov"><div class="md" role="dialog" aria-modal="true">
+  <div class="hd"><div><h3 id="mt">Zona</h3><span class="tag" id="mtag">Nümunə məlumat: adlar, FIN və nömrələr uydurmadır</span></div><button class="x" id="mx" aria-label="Bağla">×</button></div>
+  <div class="wrapt"><table><thead><tr><th>#</th><th>Ad, soyad</th><th>FIN</th><th>Ünvan</th><th>Telefon</th><th>Paket</th><th>Balans</th><th>Status</th></tr></thead><tbody id="mb"></tbody></table></div>
+  <div class="ft" id="mft"></div>
+</div></div>
+
+<!-- Sol menyu -->
+<nav class="sb" id="sb">
+  <div class="lg"><div class="s">S</div><div><b>SLINE</b><small>NETWORK<br>CONTROL</small></div></div>
+  <div class="lab">MENYU</div>
+  <a class="it on" href="#top"><i>▣</i>İcmal</a>
+  <a class="it" href="#zones"><i>♟</i>Abunəçilər</a>
+  <a class="it" href="#zones"><i>◎</i>Əhatə zonaları</a>
+  <a class="it" href="#hesabat"><i>▤</i>Hesabatlar</a>
+  <a class="it" href="#top"><i>⚙</i>Tənzimləmələr</a>
+  <a class="td" href="https://texnikapp.web.app/line-diag" target="_self"><b>TexnikDiagnos</b><span>Xətt Diaqnostika · bu pəncərədə →</span></a>
+</nav>
+<button class="mb" id="mbtn" aria-label="Menyu">☰ Menyu</button>
+
+<script src="js/app.js"></script>
+</body>
+</html>
