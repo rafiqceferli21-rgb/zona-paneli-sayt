@@ -1,0 +1,92 @@
+[
+  {
+    "id": 2,
+    "ad": "ASP",
+    "aktiv": 501,
+    "deaktiv": 50
+  },
+  {
+    "id": 3,
+    "ad": "Rezidence",
+    "aktiv": 490,
+    "deaktiv": 61
+  },
+  {
+    "id": 4,
+    "ad": "Xırdalan-1",
+    "aktiv": 47,
+    "deaktiv": 6
+  },
+  {
+    "id": 6,
+    "ad": "Xırdalan-2",
+    "aktiv": 97,
+    "deaktiv": 9
+  },
+  {
+    "id": 7,
+    "ad": "Melissa Park",
+    "aktiv": 1502,
+    "deaktiv": 143
+  },
+  {
+    "id": 8,
+    "ad": "Melissa Azadlıq",
+    "aktiv": 242,
+    "deaktiv": 20
+  },
+  {
+    "id": 9,
+    "ad": "Qızıltac",
+    "aktiv": 21,
+    "deaktiv": 1
+  },
+  {
+    "id": 12,
+    "ad": "Zığ",
+    "aktiv": 6,
+    "deaktiv": 0
+  },
+  {
+    "id": 13,
+    "ad": "Zümrüd Residence",
+    "aktiv": 99,
+    "deaktiv": 16
+  },
+  {
+    "id": 14,
+    "ad": "Sevinc MTK",
+    "aktiv": 29,
+    "deaktiv": 5
+  },
+  {
+    "id": 15,
+    "ad": "Azər Ross-Salamzadə",
+    "aktiv": 56,
+    "deaktiv": 3
+  },
+  {
+    "id": 16,
+    "ad": "Nar Residence",
+    "aktiv": 45,
+    "deaktiv": 4
+  },
+  {
+    "id": 17,
+    "ad": "Masazır",
+    "aktiv": 24,
+    "deaktiv": 1
+  },
+  {
+    "id": 18,
+    "ad": "Panorama Park",
+    "aktiv": 57,
+    "deaktiv": 2
+  },
+  {
+    "id": 19,
+    "ad": "Zərdabi 86",
+    "aktiv": 1,
+    "deaktiv": 0
+  }
+]
