@@ -8,6 +8,11 @@ body{margin:0;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w
 @media (max-width:760px){.hero{grid-template-columns:1fr!important}}
 .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:22px 0 14px}
 .bar input{flex:1 1 220px;border:1px solid #e3d9fb;background:#fff;color:var(--ink);border-radius:12px;padding:11px 14px;font:inherit}
+.code-search{display:flex;flex:1 1 285px;min-width:250px;gap:8px;align-items:center}
+.code-search input{min-width:120px}
+.code-search .chip{white-space:nowrap}
+@media(max-width:520px){.code-search{flex-basis:100%;min-width:0}}
+
 .chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}
 .chip.on{background:var(--pl);color:var(--pd);border-color:var(--p)}
 .legend{display:flex;gap:14px;font-size:13px;color:var(--mute)}
