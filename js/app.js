@@ -119,6 +119,58 @@ var CONFIG = {
       }).join("");
     }).catch(function (e) { $("mb").innerHTML = '<tr><td colspan="8">Xəta: ' + esc(e.message) + "</td></tr>"; });
   }
+  function subscriberCode(x) {
+    var keys = ["abonent_kodu", "abune_kodu", "abunə_kodu", "abone_kodu", "subscriber_code", "customer_code", "code", "kod", "id"];
+    for (var i = 0; i < keys.length; i++) {
+      if (x && x[keys[i]] != null && String(x[keys[i]]).trim()) return String(x[keys[i]]).trim();
+    }
+    return "";
+  }
+
+  function searchSubscriberByCode() {
+    var code = $("subCode").value.trim();
+    $("mt").textContent = "Abunə kodu: " + code;
+    $("mb").innerHTML = '<tr><td colspan="8">Axtarılır…</td></tr>';
+    $("ov").classList.add("on");
+
+    if (!/^\d{7}$/.test(code)) {
+      $("mb").innerHTML = '<tr><td colspan="8">Axtarış üçün 7 rəqəmli abunə kodu yazın.</td></tr>';
+      $("mft").textContent = "";
+      return;
+    }
+
+    var request;
+    if (CONFIG.MODE === "api") {
+      request = get(src("subscribers") + "?abonent_kodu=" + encodeURIComponent(code) + "&limit=1");
+    } else {
+      request = subCache ? Promise.resolve(subCache) : get(src("subscribers")).then(function (d) { subCache = d; return d; });
+    }
+    request.then(function (d) {
+      var records = Array.isArray(d) ? d : (d.abuneciler || []);
+      var matches = records.filter(function (x) { return subscriberCode(x) === code; });
+      var demo = d.numune !== false;
+      $("mtag").style.display = demo ? "" : "none";
+      $("mft").textContent = demo ? "Bu siyahı nümunə məlumatıdır." : "";
+      if (!matches.length) {
+        var hasCodes = records.some(function (x) { return !!subscriberCode(x); });
+        var msg = !hasCodes && CONFIG.MODE === "json"
+          ? "Nümunə siyahısında abunə kodları yoxdur. Real axtarış üçün billing məlumatı/API bağlantısı lazımdır."
+          : "Bu kodla abunəçi tapılmadı.";
+        $("mb").innerHTML = '<tr><td colspan="8">' + esc(msg) + "</td></tr>";
+        return;
+      }
+      $("mb").innerHTML = matches.map(function (x, i) {
+        var cls = x.online ? "o" : x.status === "aktiv" ? "a" : "d";
+        var lab = cls === "o" ? "Online" : cls === "a" ? "Aktiv" : "Deaktiv" + (x.deaktiv_gun ? " · " + x.deaktiv_gun + " gün" : "");
+        return "<tr><td>" + (i + 1) + "</td><td>" + esc(x.ad_soyad) + "</td><td>" + esc(x.fin) + "</td><td>" + esc(x.unvan) + "</td><td>" + esc(x.telefon) +
+          "</td><td>" + esc(x.paket) + "</td><td>" + Number(x.balans).toFixed(2) + ' ₼</td><td><span class="st ' + cls + '">' + lab + "</span></td></tr>";
+      }).join("");
+    }).catch(function (e) {
+      $("mb").innerHTML = '<tr><td colspan="8">Xəta: ' + esc(e.message) + "</td></tr>";
+      $("mft").textContent = "";
+    });
+  }
+
   function closeList() { $("ov").classList.remove("on"); }
 
   function bind() {
@@ -126,6 +178,10 @@ var CONFIG = {
       b.onclick = function () { [].forEach.call(document.querySelectorAll(".chip"), function (x) { x.classList.remove("on"); }); b.classList.add("on"); SORT = b.dataset.s; renderZones(); };
     });
     $("q").oninput = renderZones;
+    $("codeSearch").addEventListener("submit", function (e) { e.preventDefault(); searchSubscriberByCode(); });
+    $("subCode").addEventListener("input", function () {
+      $("subCode").value = $("subCode").value.replace(/\D/g, "").slice(0, 7);
+    });
     function zoneOpen(e) {
       var c = e.target.closest(".z"); if (!c) return;
       if (e.type === "keydown" && e.key !== "Enter") return;
